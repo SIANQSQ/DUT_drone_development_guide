@@ -15,10 +15,10 @@
 ### 2. 安装 MkDocs 及相关依赖
 
 ```bash
-pip install mkdocs mkdocs-material mkdocs-static-i18n
+pip install -r requirements.txt
 ```
 
-> `mkdocs-static-i18n` 用于多语言支持（中/英）。
+> 依赖版本由 `requirements.txt` 固定；本仓库使用 `mkdocs-i18n` 插件。
 
 ---
 

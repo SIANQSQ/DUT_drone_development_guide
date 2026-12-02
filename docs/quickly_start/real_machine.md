@@ -106,17 +106,22 @@ roslaunch mavros px4.launch fcu_url:="/dev/ttyACM0:921600"
 新开终端窗口，启动各功能节点：
 
 ```bash
-roslaunch px4_controller start.launch
+source /opt/ros/noetic/setup.bash
+source ~/Drone_Task_Controller/devel/setup.bash
+roslaunch px4_controller train1.launch InGame:=false \
+  engine_path:=$HOME/models/best20260801.engine \
+  video_stream_host:=192.168.0.188 show_debug:=false
 ```
 
-此命令会启动 `px4_controller` 功能包中的所有任务节点，包括：
+将示例模型路径和视频接收电脑 IP 替换为实际值。当前 `start.launch` 有合并冲突，使用前须处理；这里采用 `train1.launch`。启动后实际包含：
 
-- **无人机状态机**：管理飞行状态切换（手动 / Offboard / 自主任务）
-- **PX4 接口通信**：MAVLink 消息的收发封装
-- **瞄准与跟踪**：基于视觉的目标识别与跟踪
-- **目标侦察**：目标检测与识别
-- **投放控制**：舵机投放机构控制
-- **位置发布**：目标位置估计与发布
+- **Main**：状态机、MAVROS 接口、瞄准和侦察任务，以及 HTTP / UDP 线程。
+- **SetPoint**：30 Hz 持续发布位置或速度设定值。
+- **cvisual**：Jetson 上的相机采集、TensorRT 检测与视频流。
+- **servo_control_node.py**：真实 PCA9685 舵机服务。
+
+!!! warning "启动行为与投放策略"
+    Main 启动即尝试切换 PX4 模式；训练模式只是关闭任务自动衔接，不会禁用真实舵机。当前源码包含瞄准失败后的强制释放分支，启动前应读[投放解析](../software/px4_controller/throw.md)，并完成拆桨空载验证。
 
 !!! info "提示"
     任务控制节点的详细说明请参考 [软件功能包](../software/px4_controller/state-machine.md) 章节。
@@ -146,9 +151,9 @@ rostopic echo /mavros/global_position/global
 |--------|----------|----------|
 | `mavros/state.connected` | `True` | `False` |
 | `mavros/state.armed` | `False`（未解锁） | `True`（误解锁，危险） |
-| `mavros/state.guided` | `True` | `False` |
-| GPS 卫星数 | ≥ 10 颗 | < 6 颗 |
-| RTK 状态 | FIX（固定解） | FLOAT / NONE |
+| PX4 模式与估计器 | 与当前检查阶段相符，状态估计健康 | 模式不符、估计器告警 |
+| 定位与航向 | 地面站显示符合任务需要的定位、差分与航向质量 | 位置跳变、差分失效、航向不稳定 |
+| RTK 状态 | 按任务要求确认 FIX 与差分时效 | 不符合任务要求的解状态 |
 
 ---
 
@@ -170,7 +175,7 @@ rostopic echo /mavros/global_position/global
 
 ### 3. 任务节点启动异常
 
-- 确认工作空间已正确 source：`source ~/catkin_ws/devel/setup.bash`
+- 确认工作空间已正确 source：`source ~/Drone_Task_Controller/devel/setup.bash`
 - 检查功能包是否已编译：`catkin_make`
 - 查看日志排查错误：`roslaunch px4_controller start.launch --screen`
 

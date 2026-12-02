@@ -144,6 +144,6 @@ AT+REBOOT
 | 文档 | 说明 |
 |------|------|
 | [P8 数传电台](telemetry-p8.md) | 基础型号，兼容使用 |
-| [CUAV X25 EVO 飞控](cuav-x25-evo.md) | 飞控 TELEM 口配置 |
-| [CUAV 2HP RTK](2hp-rtk.md) / [9PS RTK](9ps-rtk.md) | RTK 差分数据链路 |
-| [线路连接图](../wiring/wiring-diagram.md) | 接线示意 |
+| [CUAV X25 EVO 飞控](../flight_controller/cuav-x25-evo.md) | 飞控 TELEM 口配置 |
+| [CUAV 2HP RTK](../flight_controller/2hp-rtk.md) / [9PS RTK](../flight_controller/9ps-rtk.md) | RTK 差分数据链路 |
+| [线路连接图](../wiring/wiring.md) | 接线示意 |

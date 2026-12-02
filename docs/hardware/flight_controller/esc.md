@@ -92,7 +92,7 @@ XRotor HV 80A V3 采用黑色铝合金散热外壳，上下两面均有散热鳍
 | MAIN3 / FMU-3 | 电机 3 (左前) | 逆时针 (CCW) |
 | MAIN4 / FMU-4 | 电机 4 (右后) | 逆时针 (CCW) |
 
-> 上述通道映射以 **Quad X** 构型为例，具体构型参见 [线路连接说明](../wiring/wiring-instruction.md)。
+> 上述通道映射以 **Quad X** 构型为例，具体构型参见 [线路连接说明](../wiring/wiring.md)。
 
 ---
 
@@ -185,7 +185,7 @@ XRotor HV 80A V3 采用黑色铝合金散热外壳，上下两面均有散热鳍
 |---------|------|
 | [郎宇 X4112S 电机](motor.md) | 电机规格与安装 |
 | [CUAV X25 EVO 飞控](cuav-x25-evo.md) | 飞控端配置与校准 |
-| [线路连接图](../wiring/wiring-diagram.md) | 电调与电机/飞控/电源连接示意 |
-| [线路连接说明](../wiring/wiring-instruction.md) | 详细接线步骤 |
+| [线路连接图](../wiring/wiring.md) | 电调与电机/飞控/电源连接示意 |
+| [线路连接说明](../wiring/wiring.md) | 详细接线步骤 |
 | [电源树设计](../power_tree/power-tree-design.md) | 供电系统架构 |
 

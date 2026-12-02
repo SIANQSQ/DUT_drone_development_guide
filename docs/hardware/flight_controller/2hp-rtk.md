@@ -128,6 +128,6 @@ CUAV 2HP RTK（Real-Time Kinematic）是雷迅创新推出的一款高端差分 
 |------|------|
 | [CUAV 9PS RTK](9ps-rtk.md) | 新一代多频 RTK 模块 |
 | [CUAV X25 EVO 飞控](cuav-x25-evo.md) | 飞控端配置 |
-| [数传电台 P8](telemetry-p8.md) | 数传（基站 ↔ 流动站差分链路） |
-| [线路连接图](../wiring/wiring-diagram.md) | 连接示意 |
+| [数传电台 P8](../radio/telemetry-p8.md) | 数传（基站 ↔ 流动站差分链路） |
+| [线路连接图](../wiring/wiring.md) | 连接示意 |
 | [电源树设计](../power_tree/power-tree-design.md) | 供电参考 |

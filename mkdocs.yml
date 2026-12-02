@@ -9,7 +9,7 @@ site_author: DUT Aeromodelling Association - Shengqiao Qu
 # ============================================================
 # 仓库与编辑链接
 # ============================================================
-repo_url: https://github.com/SIANQSQ/Drone_Task_Controller.git
+repo_url: https://github.com/SIANQSQ/DUT_drone_development_guide
 repo_name: GitHub
 edit_uri: blob/main/docs/
 
@@ -62,20 +62,26 @@ theme:
 nav:
   - 首页: index.md
   - 快速开始:
+    - 阅读路线: start.md
     - 环境部署: quickly_start/environment.md
     - 仿真: quickly_start/simulation.md
     - 实机: quickly_start/real_machine.md
   - 机械结构:
     - 机体结构: mechanical/airframe.md
+    - 整机装配: mechanical/assembly.md
     - 机载计算机: mechanical/onboard-computer.md
+    - 相机与云台安装: mechanical/gimbal.md
+    - 遥控器对频: mechanical/remote-controller-frequency-tuning.md
   - 硬件配置:
     - 无人机飞控硬件:
       - CUAV X25 EVO: hardware/flight_controller/cuav-x25-evo.md
     - 数传电台:
+      - 链路总览: hardware/flight_controller/telemetry.md
       - P8 数传: hardware/radio/telemetry-p8.md
       - P9 数传: hardware/radio/telemetry-p9.md
     - 传感器:
       - RTK:
+        - 定位链路总览: hardware/flight_controller/rtk.md
         - CUAV 2HP RTK: hardware/flight_controller/2hp-rtk.md
         - CUAV 9PS RTK: hardware/flight_controller/9ps-rtk.md
       - 激光雷达: hardware/flight_controller/lidar.md
@@ -101,6 +107,7 @@ nav:
     - ROS安装: jetson/ros-install.md
     - 任务控制器: jetson/task-controller.md
   - 软件功能包:
+    - 源码结构与阅读路线: software/px4_controller/source-map.md
     - 无人机状态机: software/px4_controller/state-machine.md
     - PX4接口: software/px4_controller/px4-interface.md
     - 瞄准与跟踪: software/px4_controller/aiming-tracking.md
@@ -114,6 +121,7 @@ nav:
       - 软件使用: software/QSQ_Groundcontrol/use.md
       - 更新日志: software/QSQ_Groundcontrol/changelog.md
       - 自定义开发:
+        - 源码获取: software/QSQ_Groundcontrol/development/get-source.md
         - 编译与运行: software/QSQ_Groundcontrol/development/build.md
         - 自定义功能扩展: software/QSQ_Groundcontrol/development/custom.md
         - 打包与发行: software/QSQ_Groundcontrol/development/package.md

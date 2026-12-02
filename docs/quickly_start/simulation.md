@@ -62,20 +62,28 @@ roslaunch mavros px4.launch fcu_url:="udp://:14550@127.0.0.1:18570"
 
 ### 3. 启动任务控制节点
 
-新开终端窗口，启动各功能节点：
+PC 仿真使用独立节点启动方式。先在每个终端加载 ROS 和工作空间：
 
 ```bash
-roslaunch px4_controller start.launch
+source /opt/ros/noetic/setup.bash
+source ~/Drone_Task_Controller/devel/setup.bash
 ```
 
-此命令会启动 `px4_controller` 功能包中的所有任务节点，包括：
+终端一运行持续设定值发布节点：
 
-- 无人机状态机
-- PX4 接口通信
-- 瞄准与跟踪
-- 目标侦察
-- 投放控制
-- 位置发布
+```bash
+rosrun px4_controller SetPoint
+```
+
+终端二在启动 Main 前设置练习模式并禁用投放服务调用：
+
+```bash
+rosparam set /InGame false
+rosparam set /throw_enabled false
+rosrun px4_controller Main
+```
+
+当前 `start.launch` 有未解决的合并冲突，x86 launch 仍会启动真实 I2C 舵机脚本，因此不作为无外设 PC 的直接启动入口。以上方式不含视觉、雷达或投放机构模拟；适合先验证飞控连接和 GOAL 位置/速度控制。Main 内部包含状态机和任务函数，启动时会主动请求 POSCTL / OFFBOARD 模式。
 
 !!! info "提示"
     任务控制节点的详细说明请参考 [软件功能包](../software/px4_controller/state-machine.md) 章节。
@@ -116,5 +124,5 @@ rostopic echo /mavros/state
 
 ### 3. 任务节点启动异常
 
-- 确认工作空间已正确 `source`：`source ~/catkin_ws/devel/setup.bash`
+- 确认工作空间已正确 `source`：`source ~/Drone_Task_Controller/devel/setup.bash`
 - 检查功能包是否已编译：`catkin_make`

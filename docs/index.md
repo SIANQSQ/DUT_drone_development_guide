@@ -106,14 +106,16 @@
 
 ### :package: 软件功能包
 
-`px4_controller` 功能包包含以下核心节点：
+`px4_controller` 由 Main、SetPoint、Jetson 视觉节点及 Python 舵机服务组成，主要代码模块如下：
+
+- **[源码结构与阅读路线](software/px4_controller/source-map.md)** — 文件职责、调用关系和当前实现边界
 
 - **[无人机状态机](software/px4_controller/state-machine.md)** — 飞行模式管理与状态切换
 - **[PX4 接口](software/px4_controller/px4-interface.md)** — MAVLink 通信封装
 - **[瞄准与跟踪](software/px4_controller/aiming-tracking.md)** — 基于视觉的目标跟踪
 - **[侦察](software/px4_controller/detection.md)** — 目标检测与识别
 - **[投放](software/px4_controller/throw.md)** — 投放机构控制
-- **[位置发布](software/px4_controller/position-publish.md)** — 目标位置估计与发布
+- **[位置发布](software/px4_controller/position-publish.md)** — 位置/速度设定值缓存与持续发布
 
 ---
 
@@ -129,7 +131,7 @@
 
 #### 其他工具
 
-- **[无人机控制台](software/upper_machine/drone-console.md)** — 命令行控制工具
+- **[无人机控制台](software/upper_machine/drone-console.md)** — Tkinter / PyQt5 图形控制工具
 - **[数据遥测](software/upper_machine/data-telemetry.md)** — 飞行数据遥测工具
 
 ---

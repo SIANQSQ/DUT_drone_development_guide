@@ -140,7 +140,7 @@ X4112S 电机需配合无刷电调（ESC）工作，推荐使用好盈 XRotor 40
 | 关联文档 | 说明 |
 |---------|------|
 | [电调 (ESC) 配置](esc.md) | 好盈电调参数调优 |
-| [线路连接图](../wiring/wiring-diagram.md) | 电机与电调接线示意 |
-| [线路连接说明](../wiring/wiring-instruction.md) | 详细接线步骤 |
+| [线路连接图](../wiring/wiring.md) | 电机与电调接线示意 |
+| [线路连接说明](../wiring/wiring.md) | 详细接线步骤 |
 | [CUAV X25 EVO 飞控](cuav-x25-evo.md) | 飞控端配置 |
 | [电源树设计](../power_tree/power-tree-design.md) | 供电系统架构 |

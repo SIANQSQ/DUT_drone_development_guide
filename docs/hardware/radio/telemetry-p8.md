@@ -92,4 +92,4 @@ P8 Radio 是 CUAV 雷迅创新的无人机超远程数传模块，用于在飞�
 | [CUAV P8 文档中心](https://doc.cuav.net/data-transmission/p8-radio/zh-hans/) | 技术规格、飞控与地面站连接方法。 |
 | [P8 模块产品说明书](https://manual.cuav.net/data-transmission/p8-radio/p8_user_manual_cn.pdf) | 默认配置、供电要求、按键操作与常见问题。 |
 | [P9 数传电台](telemetry-p9.md) | 相关型号。 |
-| [CUAV X25 EVO 飞控](cuav-x25-evo.md) | 飞控端配置。 |
+| [CUAV X25 EVO 飞控](../flight_controller/cuav-x25-evo.md) | 飞控端配置。 |
