@@ -2,6 +2,8 @@
 
 `Drone_Task_Controller/upper_machine` 提供两个 Python 图形控制台：`drone_controller.py` 使用 Tkinter，`drone_controller_qt.py` 使用 PyQt5。它们通过 HTTP 控制机载任务，通过 UDP 接收自定义遥测，不需要在 Windows 安装 ROS。代码版本见[源码结构](../px4_controller/source-map.md)。
 
+QSQ GroundControl 从 V2.0 起已将 QSQDC 功能整合到地面站主页，V2.4 还提供双 SSH 终端和策略快捷键。日常使用一体化地面站时，可直接阅读[软件使用](../QSQ_Groundcontrol/use.md)；本页保留独立 Python 工具的安装与调试方法。
+
 ## 安装与启动
 
 在 Windows 终端进入代码包根目录。Tkinter 版使用标准库；Python 安装需包含 Tcl/Tk：

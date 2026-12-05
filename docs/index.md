@@ -121,11 +121,11 @@
 
 ### :satellite: 自定义地面站软件
 
-#### QSQ Groundcontrol
+#### QSQ GroundControl
 
-- **[软件简介](software/QSQ_Groundcontrol/introduction.md)** — 功能概述
-- **[软件安装](software/QSQ_Groundcontrol/install.md)** — 安装步骤
-- **[软件使用](software/QSQ_Groundcontrol/use.md)** — 操作指南
+- **[软件简介](software/QSQ_Groundcontrol/introduction.md)** — V2.4 特点、主界面截图与系统链路
+- **[软件安装](software/QSQ_Groundcontrol/install.md)** — 官方下载、旧版升级与管理员启动
+- **[软件使用](software/QSQ_Groundcontrol/use.md)** — 双 SSH、六组策略、RTK/NTRIP、飞前检查与任务操作
 - **[更新日志](software/QSQ_Groundcontrol/changelog.md)** — 版本更新记录
 - **[自定义开发](software/QSQ_Groundcontrol/development/build.md)** — 编译与运行
 

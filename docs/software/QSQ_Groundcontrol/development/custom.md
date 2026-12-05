@@ -1,6 +1,14 @@
 # 自定义功能扩展
 
-本页依据 `Drone_Task_Controller/f3e82ad` 的服务端实现说明接入方法。当前资料没有 QSQ Groundcontrol 的 C++/QML 工程，所以下面的 Qt 代码是**新增功能的说明示例，未在定制 QGC 工程编译验证**，不声称它是现有客户端源码。
+本页结合 [QSQGroundControl 定制仓库](https://github.com/SIANQSQ/QSQGroundControl)与 `Drone_Task_Controller/f3e82ad` 的服务端实现说明扩展方法。已有客户端模块见[源码阅读地图](get-source.md#source-map)；下面的 Qt 代码仍是**说明示例，未在定制工程编译验证**，不作为仓库原代码引用。
+
+## 从已有模块开始扩展
+
+任务界面位于 `src/DroneControl/DroneControlPage.qml`，网络与遥测实现位于 `DroneControllerBackend.cc/.h`。新增任务按钮时，先核对服务端路由与状态限制，再沿用后端异步请求方法，并在 QML 绑定对应操作。
+
+双终端的主页布局、SSH 对话框与六组快捷命令在 `src/MainWindow/MainWindow.qml`，进程及 SSH 自动连接在 `src/DroneControl/EmbeddedTerminal.cc`。增加策略通常只需在界面配置命令；改变终端交互或按钮数量才需要修改源码及相关设置定义。
+
+飞前检查在 `TakeoffChecklistPanel.qml`，NTRIP 快捷面板在 `src/FlyView/NTRIPQuickPanel.qml`。修改检查条件时，应分别验证有效数据、缺失数据、通信中断及不同固件的健康检查支持情况；目前检查面板只控制自身起飞按钮，统一约束起飞入口还需要检查其他状态发送路径。
 
 ## 先固定服务端契约
 
@@ -93,10 +101,10 @@ bool decodeTelemetry(const QByteArray& raw, QJsonObject& out)
 
 将网络层封装为 QObject，以属性通知更新显示，按钮调用明确的 invokable 方法。页面至少区分当前任务状态、请求状态和飞控模式；危险动作不能因为 UI 文案相似而调用错 `/throw` 编号。机载线程并发和任务不可即时中断的限制要在交互状态中体现。
 
-当前端需要保存 IP、端口和参数时，使用所选 QGC 分支现有的设置机制。定制入口优先沿用分支提供的插件/资源覆盖方式，参考 [QGC Custom Builds](https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/custom_build/custom_build.html)；不凭空指定某个未取得工程中的类名和文件路径。
+当前端需要保存 IP、端口和参数时，沿用分支现有的设置机制；主界面终端配置已经使用 `embeddedTerminalSettings`。增加模块时同步检查相关 `CMakeLists.txt` 和 QML 资源注册，通用机制可参考 [QGC Custom Builds](https://docs.qgroundcontrol.com/master/en/qgc-dev-guide/custom_build/custom_build.html)，实际接入以本项目源码为准。
 
 ## 验证顺序
 
 先用本地模拟端返回固定 HTTP/JSON，验证解析、超时与界面过期状态；再连接 Jetson 的只读根路由和遥测。动作联调从 SITL 开始，硬件舵机测试采用拆桨空载条件。核对参数名 `p/i/d`、任务坐标单位、每轴限速、非法转移 403 和多机来源，最后再验证完整任务。
 
-扩展完成后将真实类名、注册方式、资源路径、构建开关和测试版本补入源码说明；发行时按[打包教程](package.md)保存依赖与可回退产物。
+当前遥测接收还没有按 HTTP 目标 IP 筛选来源，也没有接收超时自动标记过期；新增多机功能时应优先补齐这两项，不能把说明示例中的建议当作已实现功能。扩展完成后将类名、注册方式、资源路径、构建开关和测试版本补入源码说明；发行时按[打包教程](package.md)保存依赖与可回退产物。
